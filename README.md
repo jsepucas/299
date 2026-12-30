@@ -14,6 +14,7 @@ pip install -r requirements.txt
 ## Usar
 
 ```
+python main.py fondo       # el fondo de pantalla: salida/fondo-299.png
 python main.py degradado   # imagen de control de la rejilla, en salida/
 python main.py geometria   # línea central sobre el SVG original, en salida/
 python -m pytest           # tests

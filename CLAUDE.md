@@ -3,14 +3,17 @@
 **Objetivo:** fondo PNG de 3024×1964 con el logo 299 en caracteres y, después, un
 bucle girando en 3D. Especificación completa: `PROMPT-logo-299.md`.
 
-**Fase actual:** fase 2 terminada, pendiente del OK para la fase 3.
+**Fase actual:** fondo completo (fases 3 y 4 hechas juntas a petición del usuario).
+El aspecto a conseguir es el de `recursos/fondo-299-prueba.png`. Falta ajustar el
+diseño a su gusto y, solo cuando lo pida, el giro.
 
 ## Arquitectura
 `SVG -> geometria -> escena(ángulo) -> halo -> rejilla -> dibujo -> exportar`
 
-Ya existen `config`, `geometria`, `rejilla`, `dibujo` y `exportar`. Cada módulo se crea en su fase.
+`fotograma.crear_fotograma(angulo, config)` une todos los pasos.
 
 ## Comandos
+- `.venv/bin/python main.py fondo`
 - `.venv/bin/python main.py degradado`
 - `.venv/bin/python main.py geometria`
 - `.venv/bin/python -m pytest`
@@ -24,8 +27,8 @@ Ya existen `config`, `geometria`, `rejilla`, `dibujo` y `exportar`. Cada módulo
 ## Decisiones
 - El logo está tumbado a propósito: ni ponerlo de pie ni explicarlo.
 - Es 3D de verdad; el fondo es el fotograma a 0°.
-- El color sale de una sola paleta por brillo: halo hasta 0,27, cuerpo desde 0,42.
+- El color sale de una sola paleta por brillo: halo hasta 0,32, cuerpo desde 0,47.
 - Paso de 0,45 y no 0,5: con 0,5 los puntos se separan más de 0,8·q en las curvas.
 - Las dos puntas del tubo se cierran con media esfera, como el extremo redondo del SVG.
 - El SVG tiene las coordenadas redondeadas: el centro real es (440,15, 100,10).
-- Pendiente (fase 3): aclarar si D = 1600 está en píxeles o en unidades del SVG.
+- D = 1600 en unidades del SVG: en píxeles, el giro deformaría mucho el logo.

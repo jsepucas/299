@@ -24,6 +24,19 @@ class Config:
 
     # --- Escena ---
     escala: float = 2.9           # píxeles de pantalla por unidad del SVG
+    distancia_camara: float = 1600  # en unidades del SVG
+
+    # --- Luz: de dónde viene (X derecha, Y abajo, Z hacia la cámara) y cuánto suma ---
+    luz: tuple = (-0.45, -0.75, 0.5)
+    luz_ambiente: float = 0.47
+    luz_difusa: float = 0.38
+    luz_brillo: float = 0.35      # el reflejo pequeño e intenso
+    exponente_brillo: int = 10
+    luz_contraria: float = 0.10   # la cara opuesta no queda negra
+
+    # --- Halo ---
+    halo_intensidad: float = 0.27
+    halo_alcance: float = 47      # en píxeles: cuanto mayor, más lejos llega
 
     # --- Letra ---
     fuente: str = "/System/Library/Fonts/Menlo.ttc"
@@ -37,13 +50,20 @@ class Config:
     brillo_minimo: float = 0.03   # por debajo, la celda queda vacía
     brillo_negrita: float = 0.62  # a partir de aquí, negrita
 
+    variacion: float = 0.05       # cambia algo la letra para que no se repita
+    semilla: int = 299
+
+    # --- Resplandor: copia desenfocada que se suma encima ---
+    resplandor_radio: float = 14
+    resplandor_fuerza: float = 0.45
+
     # --- Del brillo al color: (brillo, color). Entre dos puntos se interpola ---
     paleta: tuple = (
         (0.00, "#080616"),  # fondo
-        (0.09, "#1A1953"),  # halo
+        (0.03, "#1A1953"),  # halo
         (0.18, "#162E93"),
-        (0.27, "#2F2FE4"),
-        (0.42, "#7B2CBF"),  # cuerpo
+        (0.32, "#2F2FE4"),
+        (0.47, "#7B2CBF"),  # cuerpo
         (0.62, "#9D4EDD"),
         (0.82, "#C77DFF"),
         (1.00, "#E0AAFF"),  # brillo

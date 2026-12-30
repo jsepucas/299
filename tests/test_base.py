@@ -38,7 +38,7 @@ def test_celda_que_no_es_multiplo_de_q():
 def test_caracteres_en_los_extremos():
     ultimo = len(CONFIG.caracteres) - 1
     brillo = np.array([0, 0.029, 1])
-    assert indices_caracter(brillo, CONFIG).tolist() == [0, 0, ultimo]
+    assert indices_caracter(brillo, replace(CONFIG, variacion=0)).tolist() == [0, 0, ultimo]
 
 
 def test_colores_exactos_en_los_puntos_de_la_paleta():
