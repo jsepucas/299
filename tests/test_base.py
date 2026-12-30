@@ -48,10 +48,10 @@ def test_colores_exactos_en_los_puntos_de_la_paleta():
 
 
 def test_png_medidas_y_repetible(tmp_path):
-    config = replace(CONFIG, carpeta_salida=str(tmp_path))
-    brillo = brillo_por_celda(mapa_degradado(config), config)
-    una = guardar_png(dibujar(brillo, config), "una", config)
-    otra = guardar_png(dibujar(brillo, config), "otra", config)
+    brillo = brillo_por_celda(mapa_degradado(CONFIG), CONFIG)
+    una, otra = tmp_path / "una.png", tmp_path / "otra.png"
+    guardar_png(dibujar(brillo, CONFIG), una)
+    guardar_png(dibujar(brillo, CONFIG), otra)
     assert una.read_bytes() == otra.read_bytes()
     # El ancho y el alto de un PNG están en los bytes 16 a 24 del archivo.
     datos = una.read_bytes()

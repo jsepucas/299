@@ -33,7 +33,7 @@ def mapa_de_luz(puntos, normales, angulo, config):
 
     alto, ancho = config.forma_mapa
     if columna.min() < 0 or fila.min() < 0 or columna.max() >= ancho or fila.max() >= alto:
-        raise ValueError("El logo no cabe en el lienzo: baja la escala")
+        raise ValueError("El logo se sale de la imagen: baja la escala, el radio o el balanceo")
 
     # Pintamos de lejos a cerca: en cada píxel queda el punto más cercano.
     orden = np.argsort(z, kind="stable")

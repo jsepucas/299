@@ -1,6 +1,6 @@
 """Todos los valores ajustables del proyecto, en un solo sitio."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)  # frozen: nadie puede cambiar un valor por accidente
@@ -21,6 +21,8 @@ class Config:
     paso: float = 0.45            # distancia entre posiciones de la línea central
     puntos_por_anillo: int = 128
     radio_tubo: float = 11.0
+    radio_curvas: float = 60      # el de los círculos del logo
+    separacion_maxima: float = 0.8  # entre puntos, en píxeles del mapa de luz
 
     # --- Escena ---
     escala: float = 2.9           # píxeles de pantalla por unidad del SVG
@@ -72,8 +74,11 @@ class Config:
     # --- Giro: una vuelta completa ---
     fotogramas: int = 180         # 360 / 180 = 2 grados entre uno y otro
     fps: int = 30                 # 180 / 30 = 6 segundos
-    balanceo: float = 0           # sube y baja, en unidades del SVG (0 = apagado)
+    balanceo: float = 10         # sube y baja, en unidades del SVG (0 = apagado)
     calidad_video: int = 16       # crf de H.264: menos es mejor y pesa más
+
+    # --- Ventana de la previa ---
+    ocupacion_ventana: float = 0.85  # parte de la pantalla que puede ocupar
 
     # --- Archivos ---
     carpeta_salida: str = "salida"
@@ -101,7 +106,14 @@ class Config:
         return self.alto // self.q, self.ancho // self.q
 
 
-# El GIF pesa mucho, así que se dibuja en un lienzo de la mitad y con menos
-# fotogramas. Las letras miden lo mismo: no se escala la imagen, se dibuja otra.
-CONFIG_GIF = Config(ancho=1512, alto=980, escala=1.45, halo_alcance=23.5,
-                    fotogramas=90, fps=15)
+def version_pequena(config):
+    """La misma imagen en un lienzo de la mitad, para la previa del giro y el GIF.
+
+    Las letras miden lo mismo: no se escala la imagen, se dibuja otra más pequeña.
+    Lo que se mide en píxeles se reduce igual que el lienzo, para que las
+    proporciones no cambien.
+    """
+    alto = config.alto // 2
+    return replace(config, ancho=config.ancho // 2, alto=alto - alto % config.celda_alto,
+                   escala=config.escala / 2, halo_alcance=config.halo_alcance / 2,
+                   fotogramas=config.fotogramas // 2, fps=config.fps // 2)

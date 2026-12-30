@@ -3,6 +3,8 @@
 Ejes: X a la derecha, Y hacia abajo (como en la imagen) y Z hacia la cámara.
 """
 
+from dataclasses import replace
+
 import numpy as np
 from svgpathtools import svg2paths
 
@@ -38,6 +40,22 @@ def centro(linea):
     """Centro de la caja que contiene toda la línea central."""
     todas = np.concatenate([posiciones for posiciones, _ in linea])
     return (todas.min(axis=0) + todas.max(axis=0)) / 2
+
+
+def ajustar_densidad(config):
+    """Pone los puntos necesarios para que un logo más grande o grueso no tenga huecos."""
+    # Si no cabe, mejor avisar ya que calcular millones de puntos para nada.
+    todas = np.concatenate([posiciones for posiciones, _ in leer_linea_central(config)])
+    medidas = (np.ptp(todas, axis=0) + 2 * config.radio_tubo) * config.escala
+    if medidas[0] > config.ancho or medidas[1] > config.alto:
+        raise ValueError("El logo no cabe en la imagen: baja la escala o el radio del tubo")
+
+    limite = config.separacion_maxima * config.q / config.escala  # en unidades del SVG
+    anillo = int(np.ceil(2 * np.pi * config.radio_tubo / limite))
+    # Por fuera de las curvas los puntos se separan más que en la línea central.
+    paso = limite / (1 + config.radio_tubo / config.radio_curvas)
+    return replace(config, puntos_por_anillo=max(config.puntos_por_anillo, anillo),
+                   paso=min(config.paso, paso))
 
 
 def puntas_libres(linea, config):

@@ -4,3 +4,4 @@ pillow
 svgpathtools
 pytest
 imageio-ffmpeg
+pygame-ce

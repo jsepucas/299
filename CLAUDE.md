@@ -13,10 +13,9 @@ funciona. Falta ajustar el diseño a gusto del usuario.
 `fotograma.crear_fotograma(angulo, config)` une todos los pasos.
 
 ## Comandos
-- `.venv/bin/python main.py fondo`
-- `.venv/bin/python main.py giro` (MP4) y `gif`
-- `.venv/bin/python main.py degradado`
-- `.venv/bin/python main.py geometria`
+- `.venv/bin/python main.py previa` (`--angulo 45`, `--giro`, `--control degradado|geometria`)
+- `.venv/bin/python main.py guardar fondo|giro|gif` (`--nombre otro`)
+- Los dos aceptan los mismos ajustes, definidos una sola vez en `AJUSTES` (`main.py`).
 - `.venv/bin/python -m pytest`
 
 ## Reglas
@@ -33,5 +32,10 @@ funciona. Falta ajustar el diseño a gusto del usuario.
 - Las dos puntas del tubo se cierran con media esfera, como el extremo redondo del SVG.
 - El SVG tiene las coordenadas redondeadas: el centro real es (440,15, 100,10).
 - D = 1600 en unidades del SVG: en píxeles, el giro deformaría mucho el logo.
-- El GIF usa `CONFIG_GIF`: lienzo de la mitad, dibujado aparte y nunca escalado.
-- El balanceo vertical existe, apagado por defecto (`balanceo`).
+- Probar y guardar van separados: la previa nunca crea archivos en el proyecto.
+- La previa usa `pygame-ce` porque el Python de Homebrew no trae `tkinter`.
+- La previa del giro y el GIF usan `version_pequena(config)`: lienzo de la mitad,
+  dibujado aparte. Solo la ventana reduce la imagen para que quepa; lo guardado, nunca.
+- `guardar` pregunta antes de sobrescribir y escribe primero en la carpeta temporal.
+- `ajustar_densidad` añade puntos si el logo es más grande o grueso, para evitar huecos.
+- El usuario cambia valores de `config.py`: los tests no deben depender de ellos.
