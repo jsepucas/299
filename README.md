@@ -15,6 +15,8 @@ pip install -r requirements.txt
 
 ```
 python main.py fondo       # el fondo de pantalla: salida/fondo-299.png
+python main.py giro        # vídeo de una vuelta: salida/giro-299.mp4 (tarda unos 40 segundos)
+python main.py gif         # la misma vuelta en GIF: salida/giro-299.gif
 python main.py degradado   # imagen de control de la rejilla, en salida/
 python main.py geometria   # línea central sobre el SVG original, en salida/
 python -m pytest           # tests

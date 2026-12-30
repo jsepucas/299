@@ -2,10 +2,10 @@
 
 import argparse
 
-from logo299.config import Config
+from logo299.config import CONFIG_GIF, Config
 from logo299.dibujo import dibujar
-from logo299.exportar import guardar_control_geometria, guardar_png
-from logo299.fotograma import crear_fotograma
+from logo299.exportar import guardar_control_geometria, guardar_gif, guardar_mp4, guardar_png
+from logo299.fotograma import crear_fotograma, crear_giro
 from logo299.geometria import leer_linea_central
 from logo299.rejilla import brillo_por_celda, mapa_degradado
 
@@ -26,7 +26,17 @@ def fondo(config):
     return guardar_png(crear_fotograma(0, config), "fondo-299", config)
 
 
-COMANDOS = {"fondo": fondo, "degradado": degradado, "geometria": geometria}
+def giro(config):
+    """Una vuelta completa, en vídeo a resolución nativa."""
+    return guardar_mp4(crear_giro(config), "giro-299", config)
+
+
+def giro_gif(_):
+    """La misma vuelta en un GIF más pequeño, con su propia configuración."""
+    return guardar_gif(crear_giro(CONFIG_GIF), "giro-299", CONFIG_GIF)
+
+
+COMANDOS = {"fondo": fondo, "giro": giro, "gif": giro_gif, "degradado": degradado, "geometria": geometria}
 
 if __name__ == "__main__":
     lector = argparse.ArgumentParser(description="Logo 299 en caracteres")

@@ -69,6 +69,12 @@ class Config:
         (1.00, "#E0AAFF"),  # brillo
     )
 
+    # --- Giro: una vuelta completa ---
+    fotogramas: int = 180         # 360 / 180 = 2 grados entre uno y otro
+    fps: int = 30                 # 180 / 30 = 6 segundos
+    balanceo: float = 0           # sube y baja, en unidades del SVG (0 = apagado)
+    calidad_video: int = 16       # crf de H.264: menos es mejor y pesa más
+
     # --- Archivos ---
     carpeta_salida: str = "salida"
 
@@ -93,3 +99,9 @@ class Config:
     def forma_mapa(self):
         """Tamaño del mapa de luz como (filas, columnas), al estilo de numpy."""
         return self.alto // self.q, self.ancho // self.q
+
+
+# El GIF pesa mucho, así que se dibuja en un lienzo de la mitad y con menos
+# fotogramas. Las letras miden lo mismo: no se escala la imagen, se dibuja otra.
+CONFIG_GIF = Config(ancho=1512, alto=980, escala=1.45, halo_alcance=23.5,
+                    fotogramas=90, fps=15)

@@ -3,6 +3,9 @@
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+import imageio_ffmpeg
+from PIL import Image
+
 ESPACIO_SVG = "http://www.w3.org/2000/svg"
 
 
@@ -40,4 +43,36 @@ def guardar_control_geometria(linea, config):
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta = carpeta / "control_geometria.svg"
     ET.ElementTree(raiz).write(ruta, encoding="utf-8")
+    return ruta
+
+
+def guardar_mp4(fotogramas, nombre, config):
+    """Vídeo H.264, compatible con QuickTime."""
+    carpeta = Path(config.carpeta_salida)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta = carpeta / f"{nombre}.mp4"
+    video = imageio_ffmpeg.write_frames(
+        str(ruta), (config.ancho, config.alto), fps=config.fps, codec="libx264",
+        quality=None, macro_block_size=2,
+        output_params=["-crf", str(config.calidad_video), "-movflags", "+faststart"])
+    video.send(None)  # arranca ffmpeg
+    try:
+        for imagen in fotogramas:
+            video.send(imagen.tobytes())
+    finally:
+        video.close()
+    return ruta
+
+
+def guardar_gif(fotogramas, nombre, config):
+    """GIF en bucle. Todos los fotogramas comparten los colores del primero."""
+    carpeta = Path(config.carpeta_salida)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta = carpeta / f"{nombre}.gif"
+    primero, *resto = fotogramas
+    colores = primero.quantize(256)
+    sin_tramado = Image.Dither.NONE
+    imagenes = [i.quantize(palette=colores, dither=sin_tramado) for i in (primero, *resto)]
+    imagenes[0].save(ruta, save_all=True, append_images=imagenes[1:],
+                     duration=round(1000 / config.fps), loop=0)
     return ruta
