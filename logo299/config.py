@@ -16,6 +16,15 @@ class Config:
     celda_ancho: int = 8
     celda_alto: int = 14
 
+    # --- Geometría, en unidades del SVG ---
+    svg: str = "recursos/logo-299.svg"
+    paso: float = 0.45            # distancia entre posiciones de la línea central
+    puntos_por_anillo: int = 128
+    radio_tubo: float = 11.0
+
+    # --- Escena ---
+    escala: float = 2.9           # píxeles de pantalla por unidad del SVG
+
     # --- Letra ---
     fuente: str = "/System/Library/Fonts/Menlo.ttc"
     fuente_tamano: int = 13

@@ -15,5 +15,6 @@ pip install -r requirements.txt
 
 ```
 python main.py degradado   # imagen de control de la rejilla, en salida/
+python main.py geometria   # línea central sobre el SVG original, en salida/
 python -m pytest           # tests
 ```
